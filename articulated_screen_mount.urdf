@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<robot name="car_screen">
+  
+  <!-- Base Link (fixed point) -->
+  <link name="base_link">
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <!-- Curved Screen Display (12.8" - 0.285m x 0.160m) -->
+  <link name="screen">
+    <visual>
+      <geometry>
+        <mesh filename="curved_screen.obj" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.002" ixy="0.0" ixz="0.0" iyy="0.003" iyz="0.0" izz="0.004"/>
+    </inertial>
+  </link>
+
+  <!-- Joint: Rotate screen around vertical axis -->
+  <joint name="screen_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="screen"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57" effort="10.0" velocity="1.0"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+
+</robot>
